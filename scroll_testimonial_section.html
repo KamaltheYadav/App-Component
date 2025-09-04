@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Testimonial Section</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: white;
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .testimonial-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: black;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            height: 500px;
+            position: relative;
+        }
+
+        .testimonial-column {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #f5f5f5;
+        }
+
+        .testimonial-column::before,
+        .testimonial-column::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 60px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .testimonial-column::before {
+            top: 0;
+            background: linear-gradient(to bottom, #f5f5f5, rgba(245, 245, 245, 0));
+        }
+
+        .testimonial-column::after {
+            bottom: 0;
+            background: linear-gradient(to top, #f5f5f5, rgba(245, 245, 245, 0));
+        }
+
+        .testimonial-scroll {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            padding: 1rem;
+        }
+
+        .column-1 .testimonial-scroll {
+            animation: scrollUp 25s linear infinite;
+        }
+
+        .column-2 .testimonial-scroll {
+            animation: scrollDown 30s linear infinite;
+        }
+
+        .column-3 .testimonial-scroll {
+            animation: scrollUp 35s linear infinite;
+        }
+
+        @keyframes scrollUp {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        @keyframes scrollDown {
+            0% {
+                transform: translateY(-50%);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e0e0e0;
+            min-height: 200px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testimonial-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: black;
+            font-size: 0.9rem;
+        }
+
+        .author-title {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.2rem;
+        }
+
+        .company-logo {
+            width: 24px;
+            height: 24px;
+            background: #f0f0f0;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #666;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+                height: 500px;
+                position: relative;
+            }
+
+            .testimonial-column:nth-child(2),
+            .testimonial-column:nth-child(3) {
+                display: none;
+            }
+
+            .testimonial-column:nth-child(1) {
+                height: 100%;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .testimonial-card {
+                padding: 1.25rem;
+                min-height: 180px;
+            }
+
+            .column-1 .testimonial-scroll {
+                animation: scrollUp 25s linear infinite;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="testimonial-section">
+        <div class="section-header">
+            <h2>What Our Customers Say</h2>
+            <p>Trusted by engineering teams and product leaders at companies of all sizes</p>
+        </div>
+
+        <div class="testimonial-grid">
+            <!-- Column 1 - Scrolls Up -->
+            <div class="testimonial-column column-1">
+                <div class="testimonial-scroll">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "This platform has completely transformed how our engineering team approaches product development. The integration capabilities are seamless and the performance improvements are remarkable."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SM</div>
+                            <div class="author-info">
+                                <div class="author-name">Sarah Miller</div>
+                                <div class="author-title">Product Engineering Manager</div>
+                            </div>
+                            <div class="company-logo">TW</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The analytics dashboard gives us insights we never had before. Our deployment frequency has increased by 3x while maintaining zero downtime. Absolutely game-changing."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MJ</div>
+                            <div class="author-info">
+                                <div class="author-name">Marcus Johnson</div>
+                                <div class="author-title">Director of Engineering</div>
+                            </div>
+                            <div class="company-logo">IN</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Implementation was incredibly smooth. Our team was up and running in less than a week. The ROI has been immediate and substantial."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">EL</div>
+                            <div class="author-info">
+                                <div class="author-name">Emily Liu</div>
+                                <div class="author-title">VP of Product</div>
+                            </div>
+                            <div class="company-logo">VX</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The support team is exceptional. Every question gets answered quickly and thoroughly. It feels like having an extended team member."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">DK</div>
+                            <div class="author-info">
+                                <div class="author-name">David Kim</div>
+                                <div class="author-title">Senior Software Engineer</div>
+                            </div>
+                            <div class="company-logo">ZN</div>
+                        </div>
+                    </div>
+
+                    <!-- Duplicated content for seamless scrolling -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "This platform has completely transformed how our engineering team approaches product development. The integration capabilities are seamless and the performance improvements are remarkable."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SM</div>
+                            <div class="author-info">
+                                <div class="author-name">Sarah Miller</div>
+                                <div class="author-title">Product Engineering Manager</div>
+                            </div>
+                            <div class="company-logo">TW</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The analytics dashboard gives us insights we never had before. Our deployment frequency has increased by 3x while maintaining zero downtime. Absolutely game-changing."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MJ</div>
+                            <div class="author-info">
+                                <div class="author-name">Marcus Johnson</div>
+                                <div class="author-title">Director of Engineering</div>
+                            </div>
+                            <div class="company-logo">IN</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 2 - Scrolls Down -->
+            <div class="testimonial-column column-2">
+                <div class="testimonial-scroll">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Scalability was our biggest concern, but this solution handles our enterprise load effortlessly. Performance metrics have never looked better."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AR</div>
+                            <div class="author-info">
+                                <div class="author-name">Alex Rodriguez</div>
+                                <div class="author-title">CTO</div>
+                            </div>
+                            <div class="company-logo">QZ</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The real-time collaboration features have revolutionized our remote work processes. Our distributed team feels more connected than ever."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JS</div>
+                            <div class="author-info">
+                                <div class="author-name">Jessica Stone</div>
+                                <div class="author-title">Lead Product Manager</div>
+                            </div>
+                            <div class="company-logo">BL</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Security and compliance features are top-notch. We passed our SOC 2 audit with flying colors thanks to the built-in reporting tools."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">TM</div>
+                            <div class="author-info">
+                                <div class="author-name">Thomas Mitchell</div>
+                                <div class="author-title">Director of Security</div>
+                            </div>
+                            <div class="company-logo">SY</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The API documentation is crystal clear and the developer experience is outstanding. Integration was completed ahead of schedule."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RW</div>
+                            <div class="author-info">
+                                <div class="author-name">Rachel Williams</div>
+                                <div class="author-title">Principal Engineer</div>
+                            </div>
+                            <div class="company-logo">MX</div>
+                        </div>
+                    </div>
+
+                    <!-- Duplicated content for seamless scrolling -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Scalability was our biggest concern, but this solution handles our enterprise load effortlessly. Performance metrics have never looked better."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AR</div>
+                            <div class="author-info">
+                                <div class="author-name">Alex Rodriguez</div>
+                                <div class="author-title">CTO</div>
+                            </div>
+                            <div class="company-logo">QZ</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The real-time collaboration features have revolutionized our remote work processes. Our distributed team feels more connected than ever."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JS</div>
+                            <div class="author-info">
+                                <div class="author-name">Jessica Stone</div>
+                                <div class="author-title">Lead Product Manager</div>
+                            </div>
+                            <div class="company-logo">BL</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 3 - Scrolls Up -->
+            <div class="testimonial-column column-3">
+                <div class="testimonial-scroll">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Cost savings were immediate and significant. We've reduced our infrastructure spend by 40% while improving performance across all metrics."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">LG</div>
+                            <div class="author-info">
+                                <div class="author-name">Linda Garcia</div>
+                                <div class="author-title">VP of Engineering</div>
+                            </div>
+                            <div class="company-logo">RT</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The monitoring and alerting system caught issues before they became problems. Our uptime has been consistently above 99.9%."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">CB</div>
+                            <div class="author-info">
+                                <div class="author-name">Chris Brown</div>
+                                <div class="author-title">DevOps Manager</div>
+                            </div>
+                            <div class="company-logo">HL</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "User onboarding is seamless and intuitive. Our customer satisfaction scores have improved dramatically since implementation."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">NP</div>
+                            <div class="author-info">
+                                <div class="author-name">Nicole Parker</div>
+                                <div class="author-title">Head of Customer Success</div>
+                            </div>
+                            <div class="company-logo">WV</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The customization options are endless. We've tailored the platform to match our exact workflow requirements perfectly."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JT</div>
+                            <div class="author-info">
+                                <div class="author-name">James Taylor</div>
+                                <div class="author-title">Senior Product Designer</div>
+                            </div>
+                            <div class="company-logo">FG</div>
+                        </div>
+                    </div>
+
+                    <!-- Duplicated content for seamless scrolling -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Cost savings were immediate and significant. We've reduced our infrastructure spend by 40% while improving performance across all metrics."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">LG</div>
+                            <div class="author-info">
+                                <div class="author-name">Linda Garcia</div>
+                                <div class="author-title">VP of Engineering</div>
+                            </div>
+                            <div class="company-logo">RT</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The monitoring and alerting system caught issues before they became problems. Our uptime has been consistently above 99.9%."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">CB</div>
+                            <div class="author-info">
+                                <div class="author-name">Chris Brown</div>
+                                <div class="author-title">DevOps Manager</div>
+                            </div>
+                            <div class="company-logo">HL</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
